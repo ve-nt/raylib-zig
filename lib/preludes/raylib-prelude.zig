@@ -437,6 +437,10 @@ pub const Vector3 = extern struct {
     pub fn refract(self: Vector3, n: Vector3, r: f32) Vector3 {
         return math.vector3Refract(self, n, r);
     }
+
+    pub fn format(v: Vector3, writer: *std.Io.Writer) std.Io.Writer.Error!void {
+        try writer.print("<{d}, {d}, {d}>", .{ v.x, v.y, v.z });
+    }
 };
 
 pub const Vector4 = extern struct {
@@ -836,6 +840,23 @@ pub const Matrix = extern struct {
     /// Get float array of matrix data
     pub fn toFloatV(self: Matrix) math.float16 {
         return math.matrixToFloatV(self);
+    }
+
+    pub fn format(m: Matrix, writer: *std.Io.Writer) std.Io.Writer.Error!void {
+        try writer.print(
+            \\
+            \\ ┌                           ┐
+            \\ │{d:<6.2} {d:<6.2} {d:<6.2} {d:<6.2}│
+            \\ │{d:<6.2} {d:<6.2} {d:<6.2} {d:<6.2}│
+            \\ │{d:<6.2} {d:<6.2} {d:<6.2} {d:<6.2}│
+            \\ │{d:<6.2} {d:<6.2} {d:<6.2} {d:<6.2}│
+            \\ └                           ┘
+        , .{
+            m.m0, m.m4, m.m8, m.m12, // Matrix first row (4 components)
+            m.m1, m.m5, m.m9, m.m13, // Matrix second row (4 components)
+            m.m2, m.m6, m.m10, m.m14, // Matrix third row (4 components)
+            m.m3, m.m7, m.m11, m.m15, // Matrix fourth row (4 components)
+        });
     }
 };
 
