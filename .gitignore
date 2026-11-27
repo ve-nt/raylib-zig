@@ -7,3 +7,4 @@ zig-pkg/
 Project/*
 libraylib.a
 **/.DS_Store
+.github
