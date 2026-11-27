@@ -12,8 +12,7 @@
             .hash = "N-V-__8AAJl1DwBezhYo_VE6f53mPVm00R-Fk28NPW7P14EQ",
         },
         .raylib = .{
-            .url = "git+https://github.com/raysan5/raylib#6.2",
-            .hash = "raylib-6.0.0-whq8uDpYOAVcH_KyOZ0--nYF1dEsjdQ5r4e9R24UkQOi",
+            .path = "../raylib",
         },
     },
     .minimum_zig_version = "0.17.0",
